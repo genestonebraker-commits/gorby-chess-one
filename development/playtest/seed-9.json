@@ -1,0 +1,1072 @@
+{
+  "seed": 9,
+  "preview_limit": 140,
+  "outcome": "checkmate",
+  "winner": "Black",
+  "restorations": 1,
+  "castles": 1,
+  "moves": [
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "h2",
+      "end": "h4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "c7",
+      "end": "c5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "c2",
+      "end": "c4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "h7",
+      "end": "h5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "a2",
+      "end": "a4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "f7",
+      "end": "f5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "f2",
+      "end": "f4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "a7",
+      "end": "a5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "N",
+      "start": "b1",
+      "end": "c3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "N",
+      "start": "b8",
+      "end": "c6",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "N",
+      "start": "g1",
+      "end": "f3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "N",
+      "start": "g8",
+      "end": "f6",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "b2",
+      "end": "b4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "a5",
+      "end": "b4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "P",
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "e2",
+      "end": "e4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "b4",
+      "end": "c3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "N",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "d2",
+      "end": "c3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "p",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "f5",
+      "end": "e4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "P",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "g2",
+      "end": "g4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "e4",
+      "end": "f3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "N",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "Q",
+      "start": "d1",
+      "end": "f3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "p",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "d7",
+      "end": "d5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "c4",
+      "end": "d5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "p",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "N",
+      "start": "f6",
+      "end": "d5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "P",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "Q",
+      "start": "f3",
+      "end": "d5",
+      "king_action": null,
+      "promotion": null,
+      "restore": "e4",
+      "capture": "n",
+      "white_powers": [
+        "KNIGHT"
+      ],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 2,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "d8",
+      "end": "d5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "Q",
+      "white_powers": [
+        "KNIGHT"
+      ],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "d5",
+      "end": "e4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "N",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "B",
+      "start": "c1",
+      "end": "e3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "e4",
+      "end": "h1",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "R",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "P",
+      "start": "g4",
+      "end": "h5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "p",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "h1",
+      "end": "h4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "P",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "K",
+      "start": "e1",
+      "end": "c1",
+      "king_action": "castle",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "R",
+      "start": "h8",
+      "end": "h5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "P",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "B",
+      "start": "f1",
+      "end": "d3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "R",
+      "start": "a8",
+      "end": "a4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "P",
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "B",
+      "start": "d3",
+      "end": "g6",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "K",
+      "start": "e8",
+      "end": "c7",
+      "king_action": "knight",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "B",
+      "start": "g6",
+      "end": "h5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "r",
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "h4",
+      "end": "h5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "B",
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "R",
+      "start": "d1",
+      "end": "d3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "b7",
+      "end": "b5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "K",
+      "start": "c1",
+      "end": "g1",
+      "king_action": "rook",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "h5",
+      "end": "g4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "K",
+      "start": "g1",
+      "end": "h1",
+      "king_action": "king",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "g4",
+      "end": "f3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "K",
+      "start": "h1",
+      "end": "h8",
+      "king_action": "rook",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "g7",
+      "end": "g5",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "K",
+      "start": "h8",
+      "end": "f8",
+      "king_action": "rook",
+      "promotion": null,
+      "restore": null,
+      "capture": "b",
+      "white_powers": [
+        "BISHOP",
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "P",
+      "start": "g5",
+      "end": "f4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "P",
+      "white_powers": [
+        "BISHOP",
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "B",
+      "start": "e3",
+      "end": "f4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "p",
+      "white_powers": [
+        "BISHOP",
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "R",
+      "start": "a4",
+      "end": "f4",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "B",
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "K",
+      "start": "f8",
+      "end": "g7",
+      "king_action": "king",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [
+        "ROOK"
+      ],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "f3",
+      "end": "d3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "R",
+      "white_powers": [],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "K",
+      "start": "g7",
+      "end": "h6",
+      "king_action": "king",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "d3",
+      "end": "c3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": "P",
+      "white_powers": [],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "K",
+      "start": "h6",
+      "end": "g5",
+      "king_action": "king",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "K",
+      "start": "c7",
+      "end": "e5",
+      "king_action": "bishop",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "White",
+      "piece": "K",
+      "start": "g5",
+      "end": "h6",
+      "king_action": "king",
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "Black",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    },
+    {
+      "side": "Black",
+      "piece": "Q",
+      "start": "c3",
+      "end": "h3",
+      "king_action": null,
+      "promotion": null,
+      "restore": null,
+      "capture": null,
+      "white_powers": [],
+      "black_powers": [
+        "BISHOP",
+        "KNIGHT",
+        "ROOK"
+      ],
+      "next_side": "White",
+      "remaining_replies": 1,
+      "forfeit_pending": []
+    }
+  ]
+}

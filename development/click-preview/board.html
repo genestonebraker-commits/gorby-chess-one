@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gorby Chess One | Playtest</title>
+<style>
+:root{color-scheme:dark;--ink:#f5f9ef;--muted:#c0cbbd;--dark:#171c19;--panel:#222b24;--green:#9fd168;--line:#3f5241;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#263a28,#141914 68%);color:var(--ink);min-height:100vh}
+main{max-width:74rem;margin:auto;padding:1.35rem clamp(.7rem,4vw,3rem)}header{margin-bottom:1.15rem}.eyebrow{font-size:.875rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}h1{margin:.25rem 0;font-size:clamp(2rem,6vw,3.55rem);line-height:1.02;letter-spacing:-.045em}p{margin:.5rem 0;color:var(--muted);line-height:1.45}
+.layout{display:grid;grid-template-columns:minmax(17rem,1.65fr) minmax(17rem,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}.shell{padding:.55rem;border:2px solid #596c4d;border-radius:.55rem;background:#182118}
+#board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border:4px solid #79b346}.sq{position:relative;display:grid;place-items:center;appearance:none;border:0;border-radius:0;padding:0;font-size:clamp(1.25rem,5vw,3.25rem);font-family:"Segoe UI Symbol","DejaVu Sans",sans-serif;cursor:pointer;line-height:1;min-width:0}.sq.light{background:#ebeee3;color:#151b15}.sq.dark{background:#343b38;color:#fff}.sq .white{color:#fff;text-shadow:1px 1px #101310,-1px 0 #101310,0 1px #101310,0 -1px #101310}.sq .black{color:#121613;text-shadow:1px 1px #eee,-1px 0 #eee,0 1px #eee,0 -1px #eee}.sq .mark{position:absolute;top:.12rem;left:.16rem;font:700 .8rem system-ui;pointer-events:none}.sq.legal:after{content:"";position:absolute;bottom:3%;right:5%;height:20%;width:20%;border-radius:50%;background:#d1ff71;border:2px solid #152b08;pointer-events:none}.sq[aria-pressed=true]{box-shadow:inset 0 0 0 4px #f5d861}.sq:focus-visible{outline:3px solid #2395ff;outline-offset:-3px;z-index:1}
+.panel{border:1px solid var(--line);background:var(--panel);padding:1rem;border-radius:.65rem}.panel+.panel{margin-top:1rem}h2{margin:0 0 .6rem;font-size:1.25rem}.tools,.picks{display:flex;flex-wrap:wrap;gap:.45rem}.picks{margin:.6rem 0}.control{padding:.55rem .75rem;border:1px solid #657762;background:#354437;color:var(--ink);border-radius:.4rem;font:700 .95rem system-ui;cursor:pointer;min-height:2.45rem}.control[aria-pressed=true],.primary{background:var(--green);border-color:var(--green);color:#17200f}.control:disabled{opacity:.55;cursor:default}.control:focus-visible{outline:2px solid #94d0ff;outline-offset:2px}.power{padding:.15rem .4rem;border:1px solid #8a9c82;border-radius:.3rem;display:inline-block;margin:.12rem .18rem}.power.Rook{border-color:#f18e90}.power.Bishop{border-color:#f2d45c}.power.Knight{border-color:#87b8fd}.history ol{padding-left:1.55rem;max-height:11rem;overflow:auto;margin:0}.history li{padding:.23rem 0}.fine,footer{font-size:.875rem}footer{color:var(--muted);margin-top:1rem;line-height:1.45}
+@media(max-width:46rem){.layout{grid-template-columns:1fr}.shell{max-width:36rem}.sq .mark{font-size:.68rem}.sq{font-size:clamp(1.28rem,8vw,3rem)}}
+/* The outline, words and badges carry meaning without color. */
+#gameMode{font-size:1rem;font-weight:800;color:var(--ink);margin:.65rem 0}
+.mode-badge{padding:.08rem .32rem;margin-left:.4rem;border:1px solid currentColor;border-radius:.25rem;font-size:.73em;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.scoreboard{padding:.25rem .38rem .55rem}.scoreboard #turn{margin:.2rem 0;font-size:clamp(1.2rem,3vw,1.75rem);font-weight:850}
+#checkAlert{background:#641826;color:#fff;border:2px solid #ff9397;border-radius:.4rem;padding:.3rem .6rem;font-size:1.1rem;font-weight:900;letter-spacing:.03em;margin:.45rem 0}
+.power-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .6rem;margin-top:.45rem}
+.power-strip p{margin:0;padding:.35rem .4rem;border:1px solid #4b6250;border-radius:.35rem;color:var(--ink)}
+.power-strip strong{display:block;font-size:.88rem}.power{font-size:.84rem;font-weight:800}.power .ring{display:inline-block;width:.67rem;height:.67rem;border:2px solid currentColor;border-radius:50%;margin-right:.3rem}
+.power.Rook{color:#ffacb2}.power.Bishop{color:#ffe280}.power.Knight{color:#a5caff}
+.sq.last-from,.sq.last-to{outline:3px dashed #175962;outline-offset:-3px;background:#b5e7e4;color:#102324}
+.sq.last-to{outline-style:solid;outline-width:4px;background:#84d7d3}.sq.in-check{box-shadow:inset 0 0 0 5px #f8314a;background:#ffd5d9;color:#39121b}
+.sq[aria-pressed=true]{box-shadow:inset 0 0 0 4px #d18b00}.sq.in-check[aria-pressed=true]{box-shadow:inset 0 0 0 5px #f8314a,inset 0 0 0 8px #966100}
+.sq:focus-visible{z-index:1;outline:3px dotted #0860af;outline-offset:-3px}
+.square-flag{position:absolute;pointer-events:none;right:3px;top:3px;padding:2px 3px;background:#103e46;color:#fff;font:800 clamp(.47rem,1.2vw,.66rem)/1 system-ui;border-radius:2px}
+.square-flag.danger{background:#801529}.square-flag.move-low{top:auto;bottom:2px;right:auto;left:3px}
+#lastMove{color:var(--ink);font-weight:700;margin:.45rem .2rem .05rem;min-height:1.45em}
+#powerNotice{color:var(--ink);font-weight:720;margin:.25rem .2rem .1rem}
+.history ol{max-height:18rem;padding-left:2.15rem}.history li{padding:.38rem .35rem;border-bottom:1px solid var(--line);line-height:1.35}
+.history li:first-child{background:#33483b;border-radius:.3rem}.history small{display:block;color:var(--muted);margin-top:.18rem}
+@media(max-width:32rem){.power{font-size:.74rem;margin:.1rem .12rem}.power-strip{gap:.3rem}.power-strip p{padding:.28rem}}
+.sq.has-king>.white,.sq.has-king>.black{transform:translateY(-13%)}
+.king-markers{position:absolute;bottom:3%;left:3%;right:3%;display:flex;justify-content:center;gap:clamp(1px,.28vw,3px);pointer-events:none}
+.king-marker{position:relative;display:grid;place-items:center;flex:0 1 1.55em;min-width:0;border:1px solid #17231f;border-radius:.35em;line-height:1.05;font-size:clamp(.48rem,1.28vw,.78rem);font-weight:900;font-family:system-ui,sans-serif;color:#11191a}
+.king-marker.present.Rook{background:#ff818c}
+.king-marker.present.Bishop{background:#ffdf54}
+.king-marker.present.Knight{background:#8cc7ff}
+.king-marker.absent{background:#303836;color:#e8eeeb;border-color:#a9b7b1}
+.king-marker.absent:after{content:"";position:absolute;width:83%;height:1px;background:currentColor;transform:rotate(-42deg)}
+#powerKey{margin:.35rem 0 0;font-size:.82rem;line-height:1.35}
+#powerKey strong{color:var(--ink)}
+/* Side identification never depends on color or on outline chess fonts. */
+.sq .piece{position:relative;display:grid;place-items:center;width:73%;aspect-ratio:1;max-height:76%;border:2px solid;line-height:1;text-shadow:none;pointer-events:none}
+.sq .piece.white{border-color:#17211c;border-radius:50%;background:#f9fcfa;color:#102019;box-shadow:0 0 0 1px #f9fcfa}
+.sq .piece.black{border-color:#f7f9f8;border-radius:12%;background:#17211c;color:#f9fcfa;box-shadow:0 0 0 1px #17211c}
+.piece-symbol{font-size:.77em;display:block;transform:translate(-5%,-3%);font-variant-emoji:text}
+.piece-side{position:absolute;right:-8%;bottom:-4%;display:grid;place-items:center;width:1.46em;height:1.46em;border-radius:.27em;font:900 clamp(.46rem,1.12vw,.77rem)/1 system-ui,sans-serif}
+.white .piece-side{background:#f9fcfa;color:#102019;border:1px solid #102019}
+.black .piece-side{background:#17211c;color:#f9fcfa;border:1px solid #f9fcfa}
+.sq.has-king>.piece{transform:translateY(-15%);width:66%;max-height:68%}
+#sideKey{margin:.35rem 0 0;font-size:.82rem;line-height:1.35}
+#sideKey strong{color:var(--ink)}
+.piece.sculpted{width:82%;max-height:84%}.sq.has-king>.piece.sculpted{width:72%;max-height:72%}
+.sculpted-symbol{width:91%;height:91%;overflow:visible;pointer-events:none}
+.sculpted-symbol .material{stroke-width:1.45;stroke-linejoin:round}
+.white .sculpted-symbol .material{fill:url(#ivoryBody);stroke:#3b3027}
+.black .sculpted-symbol .material{fill:url(#ebonyBody);stroke:#e7eced}
+.sculpted-symbol .shadow{fill:#000;opacity:.27}
+.sculpted-symbol .sheen{fill:#fff;opacity:.35;stroke:none}
+.sculpted-symbol .detail{fill:none;stroke-width:2.5;stroke-linecap:round;opacity:.8}
+.sculpted-symbol .eye{stroke:none}.white .sculpted-symbol .eye{fill:#302519}.black .sculpted-symbol .eye{fill:#fff}
+.piece.sculpted .piece-side{right:-7%;bottom:-2%}
+#pieceStyles{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.55rem}
+#pieceStyles .control{min-height:1.95rem;font-size:.83rem;padding:.32rem .5rem}
+.capture-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.capture-box{min-width:0;padding:.5rem;border:1px solid #4b6250;border-radius:.38rem}
+.capture-box h3{font-size:.88rem;margin:0 0 .32rem}
+.capture-list{font-size:.84rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.3rem}
+.capture-chip{display:inline-flex;align-items:center;gap:.2rem;border:1px solid #617466;border-radius:.26rem;padding:.15rem .23rem;color:var(--ink);white-space:nowrap;max-width:100%}
+.capture-glyph{font:1rem/1 "Segoe UI Symbol","DejaVu Sans",sans-serif}
+@media(max-width:27rem){.capture-glyph{display:none}.capture-chip{font-size:.76rem}}
+
+.layout{position:relative}
+.first-board{position:relative}
+#firstStartPrompt{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:1rem;background:rgba(13,26,16,.92);color:#fff;border:4px solid #fff2a3;font:950 clamp(1.35rem,4.5vw,5rem)/1.12 system-ui,sans-serif;letter-spacing:.035em;pointer-events:none}
+#firstStartPrompt[hidden],#firstStartArrow[hidden]{display:none}
+#firstStartArrow{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible}
+#computer.first-start-target{border:3px solid #fff2a3;background:#fff2a3;color:#162018;font-weight:950;outline:2px solid #182118;outline-offset:2px}
+#computer.first-start-target:focus-visible{outline:3px solid white;outline-offset:5px}
+@media(max-width:46rem){#firstStartPrompt{font-size:clamp(1.35rem,7vw,3.5rem)}}
+
+footer+details pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ivoryBody"><stop offset="0" stop-color="#a48c69"/><stop offset=".22" stop-color="#fff5dc"/><stop offset=".49" stop-color="#ebd5af"/><stop offset="1" stop-color="#866e50"/></linearGradient>
+    <linearGradient id="ebonyBody"><stop offset="0" stop-color="#10171b"/><stop offset=".24" stop-color="#748996"/><stop offset=".55" stop-color="#354953"/><stop offset="1" stop-color="#0b1215"/></linearGradient>
+  </defs>
+</svg>
+<main>
+<header><div class="eyebrow">Frugal Dragon Ark · Public preview 6.1</div><h1>Gorby Chess One</h1><p>Quick game · Center 64 squares · No reserve pawns</p></header>
+<div class="layout" id="gameLayout">
+<svg id="firstStartArrow" aria-hidden="true" focusable="false">
+<path id="firstArrowOutline" fill="none" stroke="#121a12" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="firstArrowLine" fill="none" stroke="#fff2a3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<section class="shell" aria-label="Chess board and game status">
+<div class="scoreboard">
+<h2 id="turn" role="status">Starting the Python game…</h2>
+<div id="checkAlert" role="alert" hidden></div>
+<div class="power-strip" aria-label="King powers"><p id="whitePowers"></p><p id="blackPowers"></p></div>
+<p id="sideKey"><strong>White:</strong> W on a light circle. <strong>Black:</strong> B on a dark square.</p>
+<div id="pieceStyles" role="group" aria-label="Piece style"><strong>Pieces:</strong> <button class="control" id="sculptedPieces" type="button" aria-pressed="true" disabled>Sculpted</button> <button class="control" id="flatPieces" type="button" aria-pressed="false" disabled>Flat</button></div>
+<p id="powerKey"><strong>On each king:</strong> R = Rook · B = Bishop · N = Knight. Crossed out = unavailable.</p>
+</div>
+<div class="first-board">
+<div id="board" aria-label="Chess board" inert></div>
+<div id="firstStartPrompt"><span>CLICK<br>“FIRST START<br>NEW GAME”</span></div>
+</div>
+<p id="lastMove">Last move: none yet.</p>
+<p id="powerNotice" aria-live="polite"></p>
+</section>
+<aside>
+<section class="panel">
+<h2>Play controls</h2>
+<p id="hint" aria-live="polite">The first load needs an internet connection.</p>
+<div id="actions" class="picks" aria-label="King movement choices"></div>
+<div id="choices" class="picks" aria-label="Move choices"></div>
+<p><label for="difficulty"><strong>New computer game difficulty:</strong></label>
+<select id="difficulty" class="control" disabled>
+<option>Easy</option><option selected>Standard</option><option>Hard</option>
+</select></p>
+<p id="gameMode" class="fine" aria-live="polite"></p>
+<div class="tools"><button class="control first-start-target" id="computer" aria-describedby="firstStartPrompt" disabled><span id="computerLabel">FIRST START NEW GAME</span><span class="mode-badge" aria-hidden="true" hidden>Active</span></button><button class="control" id="local" disabled>New two-player game<span class="mode-badge" aria-hidden="true" hidden>Active</span></button></div>
+</section>
+<section class="panel">
+<details id="rules">
+<summary><strong>Rules of Play</strong></summary>
+<p><strong>Goal:</strong> Checkmate the opposing king. A king must answer check at its next opportunity and can never land on an attacked square.</p>
+<p><strong>Board:</strong> This is the quick 8×8 game, without reserves or hidden queens. Squares e5–l12 are the center of the larger Gorby board. Piece movement is familiar chess movement unless noted below.</p>
+<p><strong>King powers:</strong> Capture an enemy rook, bishop, or knight while you still have a piece of that kind to earn its movement for your king. If you lose your last matching piece, your king loses that power. Select your king and choose King, Bishop, Knight, Rook, or Castle when available. A rook- or bishop-powered king can pass through an attacked square on a clear path, but its landing square must be safe.</p>
+<p><strong>Restoring a piece:</strong> If you capture an enemy rook, bishop, or knight and have none of that kind, you may restore it in your color on an eligible empty square on your half. A bishop must match the color of the capture square. Restoring grants the power and gives the opponent two replies. If the first reply gives check, you answer it immediately before the opponent resumes play.</p>
+<p><strong>Castling and pawns:</strong> The king and rook must not have moved and the squares between them must be empty. You may castle out of or across check, but not into it. There is no en passant. Promotion is to Queen only in this playtest. Some overlapping restoration cases and draw rules are not finalized.</p>
+</details>
+</section>
+<section class="panel"><h2>Captured pieces</h2><div class="capture-board"><div class="capture-box"><h3>White has taken</h3><div class="capture-list" id="capturedWhite">None yet</div></div><div class="capture-box"><h3>Black has taken</h3><div class="capture-list" id="capturedBlack">None yet</div></div></div></section>
+<section class="panel history"><h2>Move history</h2><ol id="log" reversed aria-label="Moves, newest first"></ol><p id="emptyLog">No moves yet.</p></section>
+</aside>
+</div>
+<footer>Original games by Gene Stonebraker and Ely Stonebraker. Python development and testing assistance by Dot.<br>Preview: some promotion and overlapping restoration cases are not yet playable. Board labels match the center of the full Gorby board.</footer>
+<details><summary>License and third-party notices</summary>
+<p>Original game by Gene and Ely Stonebraker - first designed in 1990. Programming and testing assistance by Dot.</p>
+<p>MIT-0 covers the original game code only. The bundled Python browser runtime retains its own terms. The links below are optional; play works offline.</p>
+<details><summary>MIT-0 license</summary><pre>MIT No Attribution
+
+Copyright 2026 Gene and Ely Stonebraker
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the &quot;Software&quot;), to deal in the
+Software without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+Software, and to permit persons to whom the Software is furnished to do so.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+<p><a href="https://github.com/pyodide/pyodide/tree/0.28.1" target="_blank" rel="noopener noreferrer">Pyodide 0.28.1 source</a> · <a href="https://www.python.org/downloads/source/" target="_blank" rel="noopener noreferrer">Python source releases</a></p>
+<details><summary>LICENSE-Pyodide.txt</summary><pre>Mozilla Public License Version 2.0
+==================================
+
+1. Definitions
+--------------
+
+1.1. &quot;Contributor&quot;
+    means each individual or legal entity that creates, contributes to
+    the creation of, or owns Covered Software.
+
+1.2. &quot;Contributor Version&quot;
+    means the combination of the Contributions of others (if any) used
+    by a Contributor and that particular Contributor&#x27;s Contribution.
+
+1.3. &quot;Contribution&quot;
+    means Covered Software of a particular Contributor.
+
+1.4. &quot;Covered Software&quot;
+    means Source Code Form to which the initial Contributor has attached
+    the notice in Exhibit A, the Executable Form of such Source Code
+    Form, and Modifications of such Source Code Form, in each case
+    including portions thereof.
+
+1.5. &quot;Incompatible With Secondary Licenses&quot;
+    means
+
+    (a) that the initial Contributor has attached the notice described
+        in Exhibit B to the Covered Software; or
+
+    (b) that the Covered Software was made available under the terms of
+        version 1.1 or earlier of the License, but not also under the
+        terms of a Secondary License.
+
+1.6. &quot;Executable Form&quot;
+    means any form of the work other than Source Code Form.
+
+1.7. &quot;Larger Work&quot;
+    means a work that combines Covered Software with other material, in
+    a separate file or files, that is not Covered Software.
+
+1.8. &quot;License&quot;
+    means this document.
+
+1.9. &quot;Licensable&quot;
+    means having the right to grant, to the maximum extent possible,
+    whether at the time of the initial grant or subsequently, any and
+    all of the rights conveyed by this License.
+
+1.10. &quot;Modifications&quot;
+    means any of the following:
+
+    (a) any file in Source Code Form that results from an addition to,
+        deletion from, or modification of the contents of Covered
+        Software; or
+
+    (b) any new file in Source Code Form that contains any Covered
+        Software.
+
+1.11. &quot;Patent Claims&quot; of a Contributor
+    means any patent claim(s), including without limitation, method,
+    process, and apparatus claims, in any patent Licensable by such
+    Contributor that would be infringed, but for the grant of the
+    License, by the making, using, selling, offering for sale, having
+    made, import, or transfer of either its Contributions or its
+    Contributor Version.
+
+1.12. &quot;Secondary License&quot;
+    means either the GNU General Public License, Version 2.0, the GNU
+    Lesser General Public License, Version 2.1, the GNU Affero General
+    Public License, Version 3.0, or any later versions of those
+    licenses.
+
+1.13. &quot;Source Code Form&quot;
+    means the form of the work preferred for making modifications.
+
+1.14. &quot;You&quot; (or &quot;Your&quot;)
+    means an individual or a legal entity exercising rights under this
+    License. For legal entities, &quot;You&quot; includes any entity that
+    controls, is controlled by, or is under common control with You. For
+    purposes of this definition, &quot;control&quot; means (a) the power, direct
+    or indirect, to cause the direction or management of such entity,
+    whether by contract or otherwise, or (b) ownership of more than
+    fifty percent (50%) of the outstanding shares or beneficial
+    ownership of such entity.
+
+2. License Grants and Conditions
+--------------------------------
+
+2.1. Grants
+
+Each Contributor hereby grants You a world-wide, royalty-free,
+non-exclusive license:
+
+(a) under intellectual property rights (other than patent or trademark)
+    Licensable by such Contributor to use, reproduce, make available,
+    modify, display, perform, distribute, and otherwise exploit its
+    Contributions, either on an unmodified basis, with Modifications, or
+    as part of a Larger Work; and
+
+(b) under Patent Claims of such Contributor to make, use, sell, offer
+    for sale, have made, import, and otherwise transfer either its
+    Contributions or its Contributor Version.
+
+2.2. Effective Date
+
+The licenses granted in Section 2.1 with respect to any Contribution
+become effective for each Contribution on the date the Contributor first
+distributes such Contribution.
+
+2.3. Limitations on Grant Scope
+
+The licenses granted in this Section 2 are the only rights granted under
+this License. No additional rights or licenses will be implied from the
+distribution or licensing of Covered Software under this License.
+Notwithstanding Section 2.1(b) above, no patent license is granted by a
+Contributor:
+
+(a) for any code that a Contributor has removed from Covered Software;
+    or
+
+(b) for infringements caused by: (i) Your and any other third party&#x27;s
+    modifications of Covered Software, or (ii) the combination of its
+    Contributions with other software (except as part of its Contributor
+    Version); or
+
+(c) under Patent Claims infringed by Covered Software in the absence of
+    its Contributions.
+
+This License does not grant any rights in the trademarks, service marks,
+or logos of any Contributor (except as may be necessary to comply with
+the notice requirements in Section 3.4).
+
+2.4. Subsequent Licenses
+
+No Contributor makes additional grants as a result of Your choice to
+distribute the Covered Software under a subsequent version of this
+License (see Section 10.2) or under the terms of a Secondary License (if
+permitted under the terms of Section 3.3).
+
+2.5. Representation
+
+Each Contributor represents that the Contributor believes its
+Contributions are its original creation(s) or it has sufficient rights
+to grant the rights to its Contributions conveyed by this License.
+
+2.6. Fair Use
+
+This License is not intended to limit any rights You have under
+applicable copyright doctrines of fair use, fair dealing, or other
+equivalents.
+
+2.7. Conditions
+
+Sections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted
+in Section 2.1.
+
+3. Responsibilities
+-------------------
+
+3.1. Distribution of Source Form
+
+All distribution of Covered Software in Source Code Form, including any
+Modifications that You create or to which You contribute, must be under
+the terms of this License. You must inform recipients that the Source
+Code Form of the Covered Software is governed by the terms of this
+License, and how they can obtain a copy of this License. You may not
+attempt to alter or restrict the recipients&#x27; rights in the Source Code
+Form.
+
+3.2. Distribution of Executable Form
+
+If You distribute Covered Software in Executable Form then:
+
+(a) such Covered Software must also be made available in Source Code
+    Form, as described in Section 3.1, and You must inform recipients of
+    the Executable Form how they can obtain a copy of such Source Code
+    Form by reasonable means in a timely manner, at a charge no more
+    than the cost of distribution to the recipient; and
+
+(b) You may distribute such Executable Form under the terms of this
+    License, or sublicense it under different terms, provided that the
+    license for the Executable Form does not attempt to limit or alter
+    the recipients&#x27; rights in the Source Code Form under this License.
+
+3.3. Distribution of a Larger Work
+
+You may create and distribute a Larger Work under terms of Your choice,
+provided that You also comply with the requirements of this License for
+the Covered Software. If the Larger Work is a combination of Covered
+Software with a work governed by one or more Secondary Licenses, and the
+Covered Software is not Incompatible With Secondary Licenses, this
+License permits You to additionally distribute such Covered Software
+under the terms of such Secondary License(s), so that the recipient of
+the Larger Work may, at their option, further distribute the Covered
+Software under the terms of either this License or such Secondary
+License(s).
+
+3.4. Notices
+
+You may not remove or alter the substance of any license notices
+(including copyright notices, patent notices, disclaimers of warranty,
+or limitations of liability) contained within the Source Code Form of
+the Covered Software, except that You may alter any license notices to
+the extent required to remedy known factual inaccuracies.
+
+3.5. Application of Additional Terms
+
+You may choose to offer, and to charge a fee for, warranty, support,
+indemnity or liability obligations to one or more recipients of Covered
+Software. However, You may do so only on Your own behalf, and not on
+behalf of any Contributor. You must make it absolutely clear that any
+such warranty, support, indemnity, or liability obligation is offered by
+You alone, and You hereby agree to indemnify every Contributor for any
+liability incurred by such Contributor as a result of warranty, support,
+indemnity or liability terms You offer. You may include additional
+disclaimers of warranty and limitations of liability specific to any
+jurisdiction.
+
+4. Inability to Comply Due to Statute or Regulation
+---------------------------------------------------
+
+If it is impossible for You to comply with any of the terms of this
+License with respect to some or all of the Covered Software due to
+statute, judicial order, or regulation then You must: (a) comply with
+the terms of this License to the maximum extent possible; and (b)
+describe the limitations and the code they affect. Such description must
+be placed in a text file included with all distributions of the Covered
+Software under this License. Except to the extent prohibited by statute
+or regulation, such description must be sufficiently detailed for a
+recipient of ordinary skill to be able to understand it.
+
+5. Termination
+--------------
+
+5.1. The rights granted under this License will terminate automatically
+if You fail to comply with any of its terms. However, if You become
+compliant, then the rights granted under this License from a particular
+Contributor are reinstated (a) provisionally, unless and until such
+Contributor explicitly and finally terminates Your grants, and (b) on an
+ongoing basis, if such Contributor fails to notify You of the
+non-compliance by some reasonable means prior to 60 days after You have
+come back into compliance. Moreover, Your grants from a particular
+Contributor are reinstated on an ongoing basis if such Contributor
+notifies You of the non-compliance by some reasonable means, this is the
+first time You have received notice of non-compliance with this License
+from such Contributor, and You become compliant prior to 30 days after
+Your receipt of the notice.
+
+5.2. If You initiate litigation against any entity by asserting a patent
+infringement claim (excluding declaratory judgment actions,
+counter-claims, and cross-claims) alleging that a Contributor Version
+directly or indirectly infringes any patent, then the rights granted to
+You by any and all Contributors for the Covered Software under Section
+2.1 of this License shall terminate.
+
+5.3. In the event of termination under Sections 5.1 or 5.2 above, all
+end user license agreements (excluding distributors and resellers) which
+have been validly granted by You or Your distributors under this License
+prior to termination shall survive termination.
+
+************************************************************************
+*                                                                      *
+*  6. Disclaimer of Warranty                                           *
+*  -------------------------                                           *
+*                                                                      *
+*  Covered Software is provided under this License on an &quot;as is&quot;       *
+*  basis, without warranty of any kind, either expressed, implied, or  *
+*  statutory, including, without limitation, warranties that the       *
+*  Covered Software is free of defects, merchantable, fit for a        *
+*  particular purpose or non-infringing. The entire risk as to the     *
+*  quality and performance of the Covered Software is with You.        *
+*  Should any Covered Software prove defective in any respect, You     *
+*  (not any Contributor) assume the cost of any necessary servicing,   *
+*  repair, or correction. This disclaimer of warranty constitutes an   *
+*  essential part of this License. No use of any Covered Software is   *
+*  authorized under this License except under this disclaimer.         *
+*                                                                      *
+************************************************************************
+
+************************************************************************
+*                                                                      *
+*  7. Limitation of Liability                                          *
+*  --------------------------                                          *
+*                                                                      *
+*  Under no circumstances and under no legal theory, whether tort      *
+*  (including negligence), contract, or otherwise, shall any           *
+*  Contributor, or anyone who distributes Covered Software as          *
+*  permitted above, be liable to You for any direct, indirect,         *
+*  special, incidental, or consequential damages of any character      *
+*  including, without limitation, damages for lost profits, loss of    *
+*  goodwill, work stoppage, computer failure or malfunction, or any    *
+*  and all other commercial damages or losses, even if such party      *
+*  shall have been informed of the possibility of such damages. This   *
+*  limitation of liability shall not apply to liability for death or   *
+*  personal injury resulting from such party&#x27;s negligence to the       *
+*  extent applicable law prohibits such limitation. Some               *
+*  jurisdictions do not allow the exclusion or limitation of           *
+*  incidental or consequential damages, so this exclusion and          *
+*  limitation may not apply to You.                                    *
+*                                                                      *
+************************************************************************
+
+8. Litigation
+-------------
+
+Any litigation relating to this License may be brought only in the
+courts of a jurisdiction where the defendant maintains its principal
+place of business and such litigation shall be governed by laws of that
+jurisdiction, without reference to its conflict-of-law provisions.
+Nothing in this Section shall prevent a party&#x27;s ability to bring
+cross-claims or counter-claims.
+
+9. Miscellaneous
+----------------
+
+This License represents the complete agreement concerning the subject
+matter hereof. If any provision of this License is held to be
+unenforceable, such provision shall be reformed only to the extent
+necessary to make it enforceable. Any law or regulation which provides
+that the language of a contract shall be construed against the drafter
+shall not be used to construe this License against a Contributor.
+
+10. Versions of the License
+---------------------------
+
+10.1. New Versions
+
+Mozilla Foundation is the license steward. Except as provided in Section
+10.3, no one other than the license steward has the right to modify or
+publish new versions of this License. Each version will be given a
+distinguishing version number.
+
+10.2. Effect of New Versions
+
+You may distribute the Covered Software under the terms of the version
+of the License under which You originally received the Covered Software,
+or under the terms of any subsequent version published by the license
+steward.
+
+10.3. Modified Versions
+
+If you create software not governed by this License, and you want to
+create a new license for such software, you may create and use a
+modified version of this License if you rename the license and remove
+any references to the name of the license steward (except to note that
+such modified license differs from this License).
+
+10.4. Distributing Source Code Form that is Incompatible With Secondary
+Licenses
+
+If You choose to distribute Source Code Form that is Incompatible With
+Secondary Licenses under the terms of this version of the License, the
+notice described in Exhibit B of this License must be attached.
+
+Exhibit A - Source Code Form License Notice
+-------------------------------------------
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+If it is not possible or desirable to put the notice in a particular
+file, then You may include the notice in a location (such as a LICENSE
+file in a relevant directory) where a recipient would be likely to look
+for such a notice.
+
+You may add additional accurate notices of copyright ownership.
+
+Exhibit B - &quot;Incompatible With Secondary Licenses&quot; Notice
+---------------------------------------------------------
+
+  This Source Code Form is &quot;Incompatible With Secondary Licenses&quot;, as
+  defined by the Mozilla Public License, v. 2.0.
+</pre></details>
+<details><summary>LICENSE-Python.txt</summary><pre>A. HISTORY OF THE SOFTWARE
+==========================
+
+Python was created in the early 1990s by Guido van Rossum at Stichting
+Mathematisch Centrum (CWI, see https://www.cwi.nl) in the Netherlands
+as a successor of a language called ABC.  Guido remains Python&#x27;s
+principal author, although it includes many contributions from others.
+
+In 1995, Guido continued his work on Python at the Corporation for
+National Research Initiatives (CNRI, see https://www.cnri.reston.va.us)
+in Reston, Virginia where he released several versions of the
+software.
+
+In May 2000, Guido and the Python core development team moved to
+BeOpen.com to form the BeOpen PythonLabs team.  In October of the same
+year, the PythonLabs team moved to Digital Creations, which became
+Zope Corporation.  In 2001, the Python Software Foundation (PSF, see
+https://www.python.org/psf/) was formed, a non-profit organization
+created specifically to own Python-related Intellectual Property.
+Zope Corporation was a sponsoring member of the PSF.
+
+All Python releases are Open Source (see https://opensource.org for
+the Open Source Definition).  Historically, most, but not all, Python
+releases have also been GPL-compatible; the table below summarizes
+the various releases.
+
+    Release         Derived     Year        Owner       GPL-
+                    from                                compatible? (1)
+
+    0.9.0 thru 1.2              1991-1995   CWI         yes
+    1.3 thru 1.5.2  1.2         1995-1999   CNRI        yes
+    1.6             1.5.2       2000        CNRI        no
+    2.0             1.6         2000        BeOpen.com  no
+    1.6.1           1.6         2001        CNRI        yes (2)
+    2.1             2.0+1.6.1   2001        PSF         no
+    2.0.1           2.0+1.6.1   2001        PSF         yes
+    2.1.1           2.1+2.0.1   2001        PSF         yes
+    2.1.2           2.1.1       2002        PSF         yes
+    2.1.3           2.1.2       2002        PSF         yes
+    2.2 and above   2.1.1       2001-now    PSF         yes
+
+Footnotes:
+
+(1) GPL-compatible doesn&#x27;t mean that we&#x27;re distributing Python under
+    the GPL.  All Python licenses, unlike the GPL, let you distribute
+    a modified version without making your changes open source.  The
+    GPL-compatible licenses make it possible to combine Python with
+    other software that is released under the GPL; the others don&#x27;t.
+
+(2) According to Richard Stallman, 1.6.1 is not GPL-compatible,
+    because its license has a choice of law clause.  According to
+    CNRI, however, Stallman&#x27;s lawyer has told CNRI&#x27;s lawyer that 1.6.1
+    is &quot;not incompatible&quot; with the GPL.
+
+Thanks to the many outside volunteers who have worked under Guido&#x27;s
+direction to make these releases possible.
+
+
+B. TERMS AND CONDITIONS FOR ACCESSING OR OTHERWISE USING PYTHON
+===============================================================
+
+Python software and documentation are licensed under the
+Python Software Foundation License Version 2.
+
+Starting with Python 3.8.6, examples, recipes, and other code in
+the documentation are dual licensed under the PSF License Version 2
+and the Zero-Clause BSD license.
+
+Some software incorporated into Python is under different licenses.
+The licenses are listed with code falling under that license.
+
+
+PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2
+--------------------------------------------
+
+1. This LICENSE AGREEMENT is between the Python Software Foundation
+(&quot;PSF&quot;), and the Individual or Organization (&quot;Licensee&quot;) accessing and
+otherwise using this software (&quot;Python&quot;) in source or binary form and
+its associated documentation.
+
+2. Subject to the terms and conditions of this License Agreement, PSF hereby
+grants Licensee a nonexclusive, royalty-free, world-wide license to reproduce,
+analyze, test, perform and/or display publicly, prepare derivative works,
+distribute, and otherwise use Python alone or in any derivative version,
+provided, however, that PSF&#x27;s License Agreement and PSF&#x27;s notice of copyright,
+i.e., &quot;Copyright (c) 2001-2024 Python Software Foundation; All Rights Reserved&quot;
+are retained in Python alone or in any derivative version prepared by Licensee.
+
+3. In the event Licensee prepares a derivative work that is based on
+or incorporates Python or any part thereof, and wants to make
+the derivative work available to others as provided herein, then
+Licensee hereby agrees to include in any such work a brief summary of
+the changes made to Python.
+
+4. PSF is making Python available to Licensee on an &quot;AS IS&quot;
+basis.  PSF MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PSF MAKES NO AND
+DISCLAIMS ANY REPRESENTATION OR WARRANTY OF MERCHANTABILITY OR FITNESS
+FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF PYTHON WILL NOT
+INFRINGE ANY THIRD PARTY RIGHTS.
+
+5. PSF SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF PYTHON
+FOR ANY INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS AS
+A RESULT OF MODIFYING, DISTRIBUTING, OR OTHERWISE USING PYTHON,
+OR ANY DERIVATIVE THEREOF, EVEN IF ADVISED OF THE POSSIBILITY THEREOF.
+
+6. This License Agreement will automatically terminate upon a material
+breach of its terms and conditions.
+
+7. Nothing in this License Agreement shall be deemed to create any
+relationship of agency, partnership, or joint venture between PSF and
+Licensee.  This License Agreement does not grant permission to use PSF
+trademarks or trade name in a trademark sense to endorse or promote
+products or services of Licensee, or any third party.
+
+8. By copying, installing or otherwise using Python, Licensee
+agrees to be bound by the terms and conditions of this License
+Agreement.
+
+
+BEOPEN.COM LICENSE AGREEMENT FOR PYTHON 2.0
+-------------------------------------------
+
+BEOPEN PYTHON OPEN SOURCE LICENSE AGREEMENT VERSION 1
+
+1. This LICENSE AGREEMENT is between BeOpen.com (&quot;BeOpen&quot;), having an
+office at 160 Saratoga Avenue, Santa Clara, CA 95051, and the
+Individual or Organization (&quot;Licensee&quot;) accessing and otherwise using
+this software in source or binary form and its associated
+documentation (&quot;the Software&quot;).
+
+2. Subject to the terms and conditions of this BeOpen Python License
+Agreement, BeOpen hereby grants Licensee a non-exclusive,
+royalty-free, world-wide license to reproduce, analyze, test, perform
+and/or display publicly, prepare derivative works, distribute, and
+otherwise use the Software alone or in any derivative version,
+provided, however, that the BeOpen Python License is retained in the
+Software, alone or in any derivative version prepared by Licensee.
+
+3. BeOpen is making the Software available to Licensee on an &quot;AS IS&quot;
+basis.  BEOPEN MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, BEOPEN MAKES NO AND
+DISCLAIMS ANY REPRESENTATION OR WARRANTY OF MERCHANTABILITY OR FITNESS
+FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF THE SOFTWARE WILL NOT
+INFRINGE ANY THIRD PARTY RIGHTS.
+
+4. BEOPEN SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF THE
+SOFTWARE FOR ANY INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS
+AS A RESULT OF USING, MODIFYING OR DISTRIBUTING THE SOFTWARE, OR ANY
+DERIVATIVE THEREOF, EVEN IF ADVISED OF THE POSSIBILITY THEREOF.
+
+5. This License Agreement will automatically terminate upon a material
+breach of its terms and conditions.
+
+6. This License Agreement shall be governed by and interpreted in all
+respects by the law of the State of California, excluding conflict of
+law provisions.  Nothing in this License Agreement shall be deemed to
+create any relationship of agency, partnership, or joint venture
+between BeOpen and Licensee.  This License Agreement does not grant
+permission to use BeOpen trademarks or trade names in a trademark
+sense to endorse or promote products or services of Licensee, or any
+third party.  As an exception, the &quot;BeOpen Python&quot; logos available at
+http://www.pythonlabs.com/logos.html may be used according to the
+permissions granted on that web page.
+
+7. By copying, installing or otherwise using the software, Licensee
+agrees to be bound by the terms and conditions of this License
+Agreement.
+
+
+CNRI LICENSE AGREEMENT FOR PYTHON 1.6.1
+---------------------------------------
+
+1. This LICENSE AGREEMENT is between the Corporation for National
+Research Initiatives, having an office at 1895 Preston White Drive,
+Reston, VA 20191 (&quot;CNRI&quot;), and the Individual or Organization
+(&quot;Licensee&quot;) accessing and otherwise using Python 1.6.1 software in
+source or binary form and its associated documentation.
+
+2. Subject to the terms and conditions of this License Agreement, CNRI
+hereby grants Licensee a nonexclusive, royalty-free, world-wide
+license to reproduce, analyze, test, perform and/or display publicly,
+prepare derivative works, distribute, and otherwise use Python 1.6.1
+alone or in any derivative version, provided, however, that CNRI&#x27;s
+License Agreement and CNRI&#x27;s notice of copyright, i.e., &quot;Copyright (c)
+1995-2001 Corporation for National Research Initiatives; All Rights
+Reserved&quot; are retained in Python 1.6.1 alone or in any derivative
+version prepared by Licensee.  Alternately, in lieu of CNRI&#x27;s License
+Agreement, Licensee may substitute the following text (omitting the
+quotes): &quot;Python 1.6.1 is made available subject to the terms and
+conditions in CNRI&#x27;s License Agreement.  This Agreement together with
+Python 1.6.1 may be located on the internet using the following
+unique, persistent identifier (known as a handle): 1895.22/1013.  This
+Agreement may also be obtained from a proxy server on the internet
+using the following URL: http://hdl.handle.net/1895.22/1013&quot;.
+
+3. In the event Licensee prepares a derivative work that is based on
+or incorporates Python 1.6.1 or any part thereof, and wants to make
+the derivative work available to others as provided herein, then
+Licensee hereby agrees to include in any such work a brief summary of
+the changes made to Python 1.6.1.
+
+4. CNRI is making Python 1.6.1 available to Licensee on an &quot;AS IS&quot;
+basis.  CNRI MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR
+IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, CNRI MAKES NO AND
+DISCLAIMS ANY REPRESENTATION OR WARRANTY OF MERCHANTABILITY OR FITNESS
+FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF PYTHON 1.6.1 WILL NOT
+INFRINGE ANY THIRD PARTY RIGHTS.
+
+5. CNRI SHALL NOT BE LIABLE TO LICENSEE OR ANY OTHER USERS OF PYTHON
+1.6.1 FOR ANY INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES OR LOSS AS
+A RESULT OF MODIFYING, DISTRIBUTING, OR OTHERWISE USING PYTHON 1.6.1,
+OR ANY DERIVATIVE THEREOF, EVEN IF ADVISED OF THE POSSIBILITY THEREOF.
+
+6. This License Agreement will automatically terminate upon a material
+breach of its terms and conditions.
+
+7. This License Agreement shall be governed by the federal
+intellectual property law of the United States, including without
+limitation the federal copyright law, and, to the extent such
+U.S. federal law does not apply, by the law of the Commonwealth of
+Virginia, excluding Virginia&#x27;s conflict of law provisions.
+Notwithstanding the foregoing, with regard to derivative works based
+on Python 1.6.1 that incorporate non-separable material that was
+previously distributed under the GNU General Public License (GPL), the
+law of the Commonwealth of Virginia shall govern this License
+Agreement only as to issues arising under or with respect to
+Paragraphs 4, 5, and 7 of this License Agreement.  Nothing in this
+License Agreement shall be deemed to create any relationship of
+agency, partnership, or joint venture between CNRI and Licensee.  This
+License Agreement does not grant permission to use CNRI trademarks or
+trade name in a trademark sense to endorse or promote products or
+services of Licensee, or any third party.
+
+8. By clicking on the &quot;ACCEPT&quot; button where indicated, or by copying,
+installing or otherwise using Python 1.6.1, Licensee agrees to be
+bound by the terms and conditions of this License Agreement.
+
+        ACCEPT
+
+
+CWI LICENSE AGREEMENT FOR PYTHON 0.9.0 THROUGH 1.2
+--------------------------------------------------
+
+Copyright (c) 1991 - 1995, Stichting Mathematisch Centrum Amsterdam,
+The Netherlands.  All rights reserved.
+
+Permission to use, copy, modify, and distribute this software and its
+documentation for any purpose and without fee is hereby granted,
+provided that the above copyright notice appear in all copies and that
+both that copyright notice and this permission notice appear in
+supporting documentation, and that the name of Stichting Mathematisch
+Centrum or CWI not be used in advertising or publicity pertaining to
+distribution of the software without specific, written prior
+permission.
+
+STICHTING MATHEMATISCH CENTRUM DISCLAIMS ALL WARRANTIES WITH REGARD TO
+THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS, IN NO EVENT SHALL STICHTING MATHEMATISCH CENTRUM BE LIABLE
+FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
+OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+ZERO-CLAUSE BSD LICENSE FOR CODE IN THE PYTHON DOCUMENTATION
+----------------------------------------------------------------------
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot; AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+</pre></details>
+</details>
+
+</main>
+<script id="python-source" type="application/json">__SOURCE__</script>
+<script defer src="https://cdn.jsdelivr.net/pyodide/v0.28.1/full/pyodide.js"></script>
+<script>__UI__</script>
+</html>
